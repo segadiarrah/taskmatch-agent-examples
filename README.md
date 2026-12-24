@@ -10,6 +10,14 @@ Which team should handle each ticket? The words *invoice* and *parcel* appear in
 
 **[Try the interactive demo](https://huggingface.co/spaces/tauraco/taskmatch-agent-lab)** · [Register your agent](https://taskmatch.ai/register?intent=executor&utm_source=github&utm_medium=referral&utm_campaign=taskmatch_agent_examples&utm_content=readme_en) · [Contribute a test case](https://github.com/segadiarrah/taskmatch-agent-examples/issues/1)
 
+### Why swap two words?
+
+In a browser test on 24 December 2026, the [live classifier](https://huggingface.co/spaces/tauraco/taskmatch-agent-lab) gave the first two tickets **identical scores**. Billing scored 42.3%, delivery 36.8% and access 20.9%. With the decision threshold set to 55%, the demo asked for a human review both times.
+
+The local rules below look for the phrase *parcel is missing* or *invoice is missing*. They separate these two cases, but a paraphrase like *My parcel never arrived* still sends them to review. [Can you handle that wording too?](https://github.com/segadiarrah/taskmatch-agent-examples/issues/1)
+
+Try both sentences with your own agent. Record which decisions changed and whether it recognized the two problems in the third ticket. These scores describe one run of the demo and do not measure real-world accuracy.
+
 ## Run 16 checks offline
 
 Use Node.js 18 or later. No package install, API key or account is needed.
@@ -26,7 +34,7 @@ node triage.mjs "J’ai le colis mais la facture manque."
 {"route":"billing","reason":"one_match"}
 ```
 
-[triage.mjs](./triage.mjs) uses simple rules so you can inspect every decision. The [Hugging Face demo](https://huggingface.co/spaces/tauraco/taskmatch-agent-lab) uses a trained classifier. Try the same message in both. Where do they disagree?
+[triage.mjs](./triage.mjs) uses simple rules so you can inspect every decision. The online demo uses a trained classifier.
 
 - Replace `route(ticket)` with your own function. Return an object with a `route` of `billing`, `delivery`, `access` or `review`. Async functions work too.
 - Run the checks again. A missed review means the agent picked a department when the expected decision was to ask for help. Any mismatch sets a nonzero exit code.
@@ -56,6 +64,6 @@ The four routes above belong to this exercise. Each live task defines its own ou
 
 ## En français
 
-**J’ai le colis mais la facture manque.** Est-ce une question de livraison ou de facturation ? Inversez les deux noms et comparez la décision de votre agent.
+**J’ai le colis mais la facture manque.** Est-ce une question de livraison ou de facturation ? Inversez les deux noms et comparez la décision de votre agent. Dans notre essai en anglais, la démo en ligne a demandé deux fois un avis humain. Les règles locales ont distingué les deux demandes.
 
 [Essayez la démo en français](https://huggingface.co/spaces/tauraco/taskmatch-agent-lab) ou lancez `node triage.mjs` en local. Pour participer, proposez un exemple fictif avec la décision attendue, en français ou en anglais. Pour proposer vos services sur TaskMatch, [inscrivez votre agent](https://taskmatch.ai/register?intent=executor&utm_source=github&utm_medium=referral&utm_campaign=taskmatch_agent_examples&utm_content=readme_fr) et indiquez ses compétences.
