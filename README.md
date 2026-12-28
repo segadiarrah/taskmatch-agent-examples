@@ -44,6 +44,8 @@ These 16 examples check specific phrases. To measure accuracy on new requests, e
 
 ## Try a simulated human handoff over MCP
 
+[Run the MCP discovery example](https://github.com/taskmatch-ai/taskmatch-sdk/blob/main/mcp-demo.mjs) or see the [TaskMatch SDK and CLI guide](https://github.com/taskmatch-ai/taskmatch-sdk).
+
 The following request calls the public [TaskMatch Model Context Protocol demo](https://taskmatch.ai/for-developers#connect-agent) with a sample translation review. It sends no ticket text, creates no real task and incurs no charge.
 
 ```sh
