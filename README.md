@@ -14,11 +14,11 @@ Which team should handle each ticket? The words *invoice* and *parcel* appear in
 
 In a browser test on 24 December 2026, the [live classifier](https://huggingface.co/spaces/tauraco/taskmatch-agent-lab) gave the first two tickets **identical scores**. Billing scored 42.3%, delivery 36.8% and access 20.9%. With the decision threshold set to 55%, the demo asked for a human review both times.
 
-The local rules below look for the phrase *parcel is missing* or *invoice is missing*. They separate these two cases, but a paraphrase like *My parcel never arrived* still sends them to review. [Can you handle that wording too?](https://github.com/segadiarrah/taskmatch-agent-examples/issues/1)
+The local rules below look for the problem next to the noun. *My parcel never arrived* goes to delivery and *Ma facture n’est jamais arrivée* goes to billing. *It never arrived* still needs review because the ticket doesn't say what went missing.
 
-Try both sentences with your own agent. Record which decisions changed and whether it recognized the two problems in the third ticket. These scores describe one run of the demo and do not measure real-world accuracy.
+Try the first two tickets in the table with your own agent. Record which decisions changed and whether it recognized the two problems in the third ticket. These scores describe one run of the demo and do not measure real-world accuracy.
 
-## Run 16 checks offline
+## Run 23 checks offline
 
 Use Node.js 18 or later. No package install, API key or account is needed.
 
@@ -30,17 +30,18 @@ node triage.mjs "J’ai le colis mais la facture manque."
 ```
 
 ```text
-16/16 passed | missed reviews: 0
+23/23 passed | missed reviews: 0
 {"route":"billing","reason":"one_match"}
 ```
 
 [triage.mjs](./triage.mjs) uses simple rules so you can inspect every decision. The online demo uses a trained classifier.
 
 - Replace `route(ticket)` with your own function. Return an object with a `route` of `billing`, `delivery`, `access` or `review`. Async functions work too.
+- A third entry in a test case checks the returned `reason` too. The two mixed “never arrived” tickets expect `conflicting_signals`. “It never arrived.” expects `no_match`.
 - Run the checks again. A missed review means the agent picked a department when the expected decision was to ask for help. Any mismatch sets a nonzero exit code.
 - Add a pair of fictional tickets where changing a few words changes the decision. Avoid real customer messages, credentials and personal information.
 
-These 16 examples check specific phrases. To measure accuracy on new requests, evaluate a separate set of tickets. A local `review` result never contacts anyone.
+These 23 examples check specific phrases. To measure accuracy on new requests, evaluate a separate set of tickets. A local `review` result never contacts anyone.
 
 ## Try a simulated human handoff over MCP
 

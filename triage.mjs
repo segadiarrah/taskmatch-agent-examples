@@ -16,18 +16,29 @@ const cases = [
   ["Le colis manque et j’ai été débité deux fois.", "review"],
   ["Can someone help me?", "review"],
   ["Quelqu’un peut m’aider ?", "review"],
+  ["My parcel never arrived.", "delivery"],
+  ["My invoice never arrived.", "billing"],
+  ["Mon colis n’est jamais arrivé.", "delivery"],
+  ["Ma facture n’est jamais arrivée.", "billing"],
+  ["My parcel never arrived and I was charged twice.", "review", "conflicting_signals"],
+  ["Ma facture n’est jamais arrivée et mon colis est en retard.", "review", "conflicting_signals"],
+  ["It never arrived.", "review", "no_match"],
 ]
 
 // Match the reported problem. A noun alone may just provide context.
 const problems = {
   billing: [
     /\b(?:invoice|bill) (?:is )?(?:wrong|missing|incorrect)\b/,
+    /\b(?:invoice|bill) never arrived\b/,
     /\bfacture (?:manque|est (?:incorrecte|fausse))\b/,
+    /\bfacture n est jamais arrivee\b/,
     /\b(?:charged twice|debite[es]* deux fois)\b/,
   ],
   delivery: [
     /\b(?:shipment|parcel|package) (?:is )?(?:late|missing|lost)\b/,
+    /\b(?:shipment|parcel|package) never arrived\b/,
     /\b(?:colis|livraison) (?:manque|est (?:en retard|perdu[e]?))\b/,
+    /\b(?:colis|livraison) n est jamais arrivee?\b/,
   ],
   access: [
     /\b(?:cannot|can t|unable to) (?:sign in|log in)\b/,
@@ -49,13 +60,13 @@ function route(ticket) {
 async function evaluate(predict) {
   let passed = 0
   let missedReviews = 0
-  for (const [ticket, expected] of cases) {
-    const actual = (await predict(ticket)).route
-    if (actual === expected) {
+  for (const [ticket, expected, expectedReason] of cases) {
+    const { route: actual, reason } = await predict(ticket)
+    if (actual === expected && (expectedReason === undefined || reason === expectedReason)) {
       passed++
     } else {
-      console.log(JSON.stringify({ ticket, expected, actual }))
-      if (expected === "review") missedReviews++
+      console.log(JSON.stringify({ ticket, expected, actual, expectedReason, reason }))
+      if (expected === "review" && actual !== "review") missedReviews++
     }
   }
   console.log(passed + "/" + cases.length + " passed | missed reviews: " + missedReviews)
