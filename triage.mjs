@@ -23,6 +23,12 @@ const cases = [
   ["My parcel never arrived and I was charged twice.", "review", "conflicting_signals"],
   ["Ma facture n’est jamais arrivée et mon colis est en retard.", "review", "conflicting_signals"],
   ["It never arrived.", "review", "no_match"],
+  ["I never received my invoice.", "billing", "one_match"],
+  ["I never received my parcel.", "delivery", "one_match"],
+  ["Je n’ai jamais reçu ma facture.", "billing", "one_match"],
+  ["Je n'ai jamais reçu mon colis.", "delivery", "one_match"],
+  ["I never received my parcel and I was charged twice.", "review", "conflicting_signals"],
+  ["Je n’ai jamais reçu de réponse au sujet de ma facture.", "review", "no_match"],
 ]
 
 // Match the reported problem. A noun alone may just provide context.
@@ -30,6 +36,8 @@ const problems = {
   billing: [
     /\b(?:invoice|bill) (?:is )?(?:wrong|missing|incorrect)\b/,
     /\b(?:invoice|bill) never arrived\b/,
+    /\bi never received (?:my|the) (?:invoice|bill)\b/,
+    /\bje n ai jamais recu (?:ma|la) facture\b/,
     /\bfacture (?:manque|est (?:incorrecte|fausse))\b/,
     /\bfacture n est jamais arrivee\b/,
     /\b(?:charged twice|debite[es]* deux fois)\b/,
@@ -37,6 +45,8 @@ const problems = {
   delivery: [
     /\b(?:shipment|parcel|package) (?:is )?(?:late|missing|lost)\b/,
     /\b(?:shipment|parcel|package) never arrived\b/,
+    /\bi never received (?:my|the) (?:shipment|parcel|package)\b/,
+    /\bje n ai jamais recu (?:mon|le) colis\b/,
     /\b(?:colis|livraison) (?:manque|est (?:en retard|perdu[e]?))\b/,
     /\b(?:colis|livraison) n est jamais arrivee?\b/,
   ],
