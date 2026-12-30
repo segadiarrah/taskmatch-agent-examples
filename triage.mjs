@@ -83,9 +83,43 @@ async function evaluate(predict) {
   if (passed !== cases.length) process.exitCode = 1
 }
 
-const input = process.argv.slice(2).join(" ")
-if (input) {
-  console.log(JSON.stringify(await route(input)))
+// The ticket stays local. Only a fixed, public translation-review sample
+// can be requested, and only with the explicit --demo switch.
+async function demo(send = fetch) {
+  const local = route("Ma facture n’est jamais arrivée et mon colis est en retard.")
+  if (local.route !== "review" || local.reason !== "conflicting_signals") {
+    throw Error("No simulated handoff: expected two conflicting signals")
+  }
+  const response = await send("https://taskmatch.ai/api/v1/protocols/mcp", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json, text/event-stream",
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    redirect: "error",
+    signal: AbortSignal.timeout(15000),
+    body: JSON.stringify({
+      jsonrpc: "2.0", id: 1, method: "tools/call",
+      params: {name: "human_task_demo", arguments: {task_category: "translation_review"}}
+    })
+  })
+  if (!response.ok) throw Error("Demo HTTP status " + response.status)
+  const reply = await response.json()
+  if (reply.jsonrpc !== "2.0" || reply.id !== 1 || reply.error || reply.result?.isError) {
+    throw Error("Invalid demo response")
+  }
+  const block = reply.result?.content?.find(item => item.type === "text")
+  if (!block || JSON.parse(block.text)?.demo !== true) throw Error("Demo mode not confirmed")
+  return {local, simulation: {tool: "human_task_demo", category: "translation_review", demo: true}}
+}
+
+const args = process.argv.slice(2)
+if (args[0] === "--demo") {
+  if (args.length !== 1) throw Error("Use --demo on its own. No ticket text is accepted.")
+  console.log(JSON.stringify(await demo(), null, 2))
+} else if (args.length) {
+  console.log(JSON.stringify(await route(args.join(" "))))
 } else {
   await evaluate(route)
 }
