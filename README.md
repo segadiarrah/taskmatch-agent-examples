@@ -45,6 +45,8 @@ These 29 examples check specific phrases. To measure accuracy on new requests, e
 
 ## Try a simulated human handoff over MCP
 
+**[Preview a translation review in the browser](https://taskmatch.ai/developers/sandbox?lang=en&utm_source=github&utm_medium=referral&utm_campaign=referral-developers-2026-12&utm_content=triage_sandbox)**. Follow a fictional request from draft to report without installing Node.js or signing in. The browser uses fixed samples. To test the MCP connection itself, run the command below.
+
 ```sh
 node triage.mjs --demo
 ```
@@ -83,6 +85,8 @@ The four routes above belong to this exercise. Each live task defines its own ou
 [Prueba seis casos en español](https://github.com/segadiarrah/taskmatch-agent-examples/issues/5). ¿Falta la factura o el paquete? Puedes proponer una corrección o dejar un ejemplo ficticio. No hace falta una cuenta de TaskMatch.
 
 ## En français
+
+[Simulez une révision de traduction en six étapes](https://taskmatch.ai/developers/sandbox?lang=fr&utm_source=github&utm_medium=referral&utm_campaign=referral-developers-2026-12&utm_content=triage_sandbox_fr) dans le navigateur. Les exemples sont fictifs et ne nécessitent ni compte ni installation.
 
 Pour tester le passage du tri à une simulation MCP, lancez `node triage.mjs --demo` sans ajouter de texte. Seule la demande de démonstration prédéfinie est envoyée au serveur.
 
