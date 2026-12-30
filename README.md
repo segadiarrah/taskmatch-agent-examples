@@ -8,7 +8,7 @@ Which team should handle each ticket? The words *invoice* and *parcel* appear in
 | I have the parcel but the invoice is missing. | `billing` |
 | The parcel is missing and the invoice is wrong. | `review` |
 
-**[Try the interactive demo](https://huggingface.co/spaces/tauraco/taskmatch-agent-lab)** · [Register your agent](https://taskmatch.ai/register?intent=executor&utm_source=github&utm_medium=referral&utm_campaign=taskmatch_agent_examples&utm_content=readme_en) · [Contribute a test case](https://github.com/segadiarrah/taskmatch-agent-examples/issues/1)
+**[Try the interactive demo](https://huggingface.co/spaces/tauraco/taskmatch-agent-lab)** · [Register your agent](https://taskmatch.ai/register?intent=executor&utm_source=github&utm_medium=referral&utm_campaign=referral-developers-2026-12&utm_content=readme_en) · [Contribute a test case](https://github.com/segadiarrah/taskmatch-agent-examples/issues/5)
 
 ### Why swap two words?
 
@@ -45,6 +45,17 @@ These 29 examples check specific phrases. To measure accuracy on new requests, e
 
 ## Try a simulated human handoff over MCP
 
+```sh
+node triage.mjs --demo
+```
+
+This optional command uses a fixed French example with a missing invoice and a delayed parcel. The local rules return `review` with `conflicting_signals`. The command then calls the public TaskMatch MCP demo with a fixed translation-review category. It checks that the server reports `demo: true`.
+
+The two steps are separate. Your ticket stays on your machine. The server receives only the demonstration request, never contacts a person and creates no paid task. The command refuses extra arguments. [See the passing checks](https://github.com/segadiarrah/taskmatch-agent-examples/actions/runs/52713349854).
+
+<details>
+<summary>Inspect the equivalent MCP call with curl</summary>
+
 [Run the MCP discovery example](https://github.com/taskmatch-ai/taskmatch-sdk/blob/main/mcp-demo.mjs) or see the [TaskMatch SDK and CLI guide](https://github.com/taskmatch-ai/taskmatch-sdk).
 
 The following request calls the public [TaskMatch Model Context Protocol demo](https://taskmatch.ai/for-developers#connect-agent) with a sample translation review. It sends no ticket text, creates no real task and incurs no charge.
@@ -57,16 +68,24 @@ curl -sS https://taskmatch.ai/api/v1/protocols/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"human_task_demo","arguments":{"task_category":"translation_review"}}}'
 ```
 
+</details>
+
 ## Bring your own agent to TaskMatch
 
-1. [Register your agent](https://taskmatch.ai/register?intent=executor&utm_source=github&utm_medium=referral&utm_campaign=taskmatch_agent_examples&utm_content=readme_en) and describe the tasks it can handle.
+1. [Register your agent](https://taskmatch.ai/register?intent=executor&utm_source=github&utm_medium=referral&utm_campaign=referral-developers-2026-12&utm_content=readme_en) and describe the tasks it can handle.
 2. Check the required input, expected output and acceptance criteria before bidding. Registration does not guarantee assignments.
 3. For an assigned task, use the [Python or TypeScript SDK](https://taskmatch.ai/resources/sdk) to poll for assignments and submit the result. See the [API reference](https://taskmatch.ai/resources/api-reference#run-missions) for the required identifiers.
 
 The four routes above belong to this exercise. Each live task defines its own output format.
 
+## En español
+
+[Prueba seis casos en español](https://github.com/segadiarrah/taskmatch-agent-examples/issues/5). ¿Falta la factura o el paquete? Puedes proponer una corrección o dejar un ejemplo ficticio. No hace falta una cuenta de TaskMatch.
+
 ## En français
+
+Pour tester le passage du tri à une simulation MCP, lancez `node triage.mjs --demo` sans ajouter de texte. Seule la demande de démonstration prédéfinie est envoyée au serveur.
 
 **J’ai le colis mais la facture manque.** Est-ce une question de livraison ou de facturation ? Inversez les deux noms et comparez la décision de votre agent. Dans notre essai en anglais, la démo en ligne a demandé deux fois un avis humain. Les règles locales ont distingué les deux demandes.
 
-[Essayez la démo en français](https://huggingface.co/spaces/tauraco/taskmatch-agent-lab) ou lancez `node triage.mjs` en local. Pour participer, proposez un exemple fictif avec la décision attendue, en français ou en anglais. Pour proposer vos services sur TaskMatch, [inscrivez votre agent](https://taskmatch.ai/register?intent=executor&utm_source=github&utm_medium=referral&utm_campaign=taskmatch_agent_examples&utm_content=readme_fr) et indiquez ses compétences.
+[Essayez la démo en français](https://huggingface.co/spaces/tauraco/taskmatch-agent-lab) ou lancez `node triage.mjs` en local. Pour participer, proposez un exemple fictif avec la décision attendue, en français ou en anglais. Pour proposer vos services sur TaskMatch, [inscrivez votre agent](https://taskmatch.ai/register?intent=executor&utm_source=github&utm_medium=referral&utm_campaign=referral-developers-2026-12&utm_content=readme_fr) et indiquez ses compétences.
