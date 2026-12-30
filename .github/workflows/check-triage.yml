@@ -1,0 +1,66 @@
+name: Check TaskMatch triage
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: [triage.mjs, .github/workflows/check-triage.yml]
+  push:
+    branches: [main]
+    paths: [triage.mjs, .github/workflows/check-triage.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run the offline ticket checks
+        run: node triage.mjs
+
+      - name: Check CLI routing and refuse extra demo arguments
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict"
+          import {spawnSync} from "node:child_process"
+
+          const run = (...args) => spawnSync(process.execPath, ["triage.mjs", ...args], {encoding: "utf8"})
+          const reply = run("Je n’ai jamais reçu de réponse au sujet de ma facture.")
+          assert.equal(reply.status, 0)
+          assert.deepEqual(JSON.parse(reply.stdout), {route: "review", reason: "no_match"})
+          const invalid = run("--demo", "fictional ticket")
+          assert.notEqual(invalid.status, 0)
+          assert.match(invalid.stderr, /No ticket text is accepted/)
+          JS
+
+      - name: Check the fixed request with a mock server
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict"
+          let calls = 0
+          globalThis.fetch = async (url, opts) => {
+            calls++
+            assert.equal(url, "https://taskmatch.ai/api/v1/protocols/mcp")
+            assert.equal(opts.redirect, "error")
+            assert.equal(opts.method, "POST")
+            assert.deepEqual(JSON.parse(opts.body), {
+              jsonrpc: "2.0", id: 1, method: "tools/call",
+              params: {name: "human_task_demo", arguments: {task_category: "translation_review"}}
+            })
+            return {ok: true, json: async () => ({
+              jsonrpc: "2.0", id: 1, result: {content: [{type: "text", text: '{"demo":true}'}]}
+            })}
+          }
+          process.argv = [process.execPath, "triage.mjs", "--demo"]
+          await import("./triage.mjs")
+          assert.equal(calls, 1)
+          JS
+
+      - name: Confirm demo mode on the public server
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: node triage.mjs --demo
