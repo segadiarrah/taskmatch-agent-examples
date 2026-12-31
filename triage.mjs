@@ -29,11 +29,18 @@ const cases = [
   ["Je n'ai jamais reçu mon colis.", "delivery", "one_match"],
   ["I never received my parcel and I was charged twice.", "review", "conflicting_signals"],
   ["Je n’ai jamais reçu de réponse au sujet de ma facture.", "review", "no_match"],
+  ["Mi factura no llegó.", "billing", "one_match"],
+  ["Mi paquete no llegó.", "delivery", "one_match"],
+  ["No puedo iniciar sesión para descargar mi factura.", "access", "one_match"],
+  ["Me cobraron dos veces.", "billing", "one_match"],
+  ["Mi paquete no llegó y me cobraron dos veces.", "review", "conflicting_signals"],
+  ["No llegó.", "review", "no_match"],
 ]
 
 // Match the reported problem. A noun alone may just provide context.
 const problems = {
   billing: [
+    /\b(?:factura no llego|me cobraron dos veces)\b/,
     /\b(?:invoice|bill) (?:is )?(?:wrong|missing|incorrect)\b/,
     /\b(?:invoice|bill) never arrived\b/,
     /\bi never received (?:my|the) (?:invoice|bill)\b/,
@@ -43,6 +50,7 @@ const problems = {
     /\b(?:charged twice|debite[es]* deux fois)\b/,
   ],
   delivery: [
+    /\bpaquete no llego\b/,
     /\b(?:shipment|parcel|package) (?:is )?(?:late|missing|lost)\b/,
     /\b(?:shipment|parcel|package) never arrived\b/,
     /\bi never received (?:my|the) (?:shipment|parcel|package)\b/,
@@ -51,6 +59,7 @@ const problems = {
     /\b(?:colis|livraison) n est jamais arrivee?\b/,
   ],
   access: [
+    /\bno puedo iniciar sesion\b/,
     /\b(?:cannot|can t|unable to) (?:sign in|log in)\b/,
     /\bpassword reset link (?:has )?expired\b/,
     /\b(?:connexion impossible|lien de connexion a expire)\b/,
