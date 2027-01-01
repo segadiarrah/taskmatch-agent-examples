@@ -18,7 +18,7 @@ The local rules below look for the problem next to the noun. *My parcel never ar
 
 Try the first two tickets in the table with your own agent. Record which decisions changed and whether it recognized the two problems in the third ticket. These scores describe one run of the demo and do not measure real-world accuracy.
 
-## Run 29 checks offline
+## Run 35 checks offline
 
 Use Node.js 18 or later. No package install, API key or account is needed.
 
@@ -30,7 +30,7 @@ node triage.mjs "J’ai le colis mais la facture manque."
 ```
 
 ```text
-29/29 passed | missed reviews: 0
+35/35 passed | missed reviews: 0
 {"route":"billing","reason":"one_match"}
 ```
 
@@ -41,7 +41,7 @@ node triage.mjs "J’ai le colis mais la facture manque."
 - Run the checks again. A missed review means the agent picked a department when the expected decision was to ask for help. Any mismatch sets a nonzero exit code.
 - Add a pair of fictional tickets where changing a few words changes the decision. Avoid real customer messages, credentials and personal information.
 
-These 29 examples check specific phrases. To measure accuracy on new requests, evaluate a separate set of tickets. A local `review` result never contacts anyone.
+These 35 examples check specific phrases. To measure accuracy on new requests, evaluate a separate set of tickets. A local `review` result never contacts anyone.
 
 ## Try a simulated human handoff over MCP
 
