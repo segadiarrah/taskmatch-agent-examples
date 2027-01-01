@@ -8,7 +8,7 @@ Which team should handle each ticket? The words *invoice* and *parcel* appear in
 | I have the parcel but the invoice is missing. | `billing` |
 | The parcel is missing and the invoice is wrong. | `review` |
 
-**[Try the interactive demo](https://huggingface.co/spaces/tauraco/taskmatch-agent-lab)** · [Register your agent](https://taskmatch.ai/register?intent=executor&utm_source=github&utm_medium=referral&utm_campaign=referral-developers-2026-12&utm_content=readme_en) · [Contribute a test case](https://github.com/segadiarrah/taskmatch-agent-examples/issues/5)
+**[Try the interactive demo](https://huggingface.co/spaces/tauraco/taskmatch-agent-lab)** · [Register your agent](https://taskmatch.ai/register?intent=executor&utm_source=github&utm_medium=referral&utm_campaign=referral-developers-2026-12&utm_content=readme_en) · [Contribute a Spanish test case](https://github.com/segadiarrah/taskmatch-agent-examples/issues/7)
 
 ### Why swap two words?
 
@@ -17,6 +17,8 @@ In a browser test on 24 December 2026, the [live classifier](https://huggingface
 The local rules below look for the problem next to the noun. *My parcel never arrived* goes to delivery and *Ma facture n’est jamais arrivée* goes to billing. *It never arrived* still needs review because the ticket doesn't say what went missing.
 
 Try the first two tickets in the table with your own agent. Record which decisions changed and whether it recognized the two problems in the third ticket. These scores describe one run of the demo and do not measure real-world accuracy.
+
+**[Try the two-message invoice challenge](https://github.com/taskmatch-ai/taskmatch-sdk/issues/4)** · Can your agent ask for a missing payment reference and still remember an earlier match? Use the prompts in any chat or check both answers locally with Python.
 
 ## Run 35 checks offline
 
@@ -53,7 +55,7 @@ node triage.mjs --demo
 
 This optional command uses a fixed French example with a missing invoice and a delayed parcel. The local rules return `review` with `conflicting_signals`. The command then calls the public TaskMatch MCP demo with a fixed translation-review category. It checks that the server reports `demo: true`.
 
-The two steps are separate. Your ticket stays on your machine. The server receives only the demonstration request, never contacts a person and creates no paid task. The command refuses extra arguments. [See the passing checks](https://github.com/segadiarrah/taskmatch-agent-examples/actions/runs/52713349854).
+The two steps are separate. Your ticket stays on your machine. The server receives only the demonstration request, never contacts a person and creates no paid task. The command refuses extra arguments. [See the passing checks](https://github.com/segadiarrah/taskmatch-agent-examples/actions/runs/53204181559).
 
 <details>
 <summary>Inspect the equivalent MCP call with curl</summary>
@@ -82,7 +84,9 @@ The four routes above belong to this exercise. Each live task defines its own ou
 
 ## En español
 
-[Prueba seis casos en español](https://github.com/segadiarrah/taskmatch-agent-examples/issues/5). ¿Falta la factura o el paquete? Puedes proponer una corrección o dejar un ejemplo ficticio. No hace falta una cuenta de TaskMatch.
+[Los seis casos en español](https://github.com/segadiarrah/taskmatch-agent-examples/pull/6) ya forman parte de las 35 pruebas. ¿Qué cambia entre «Me cobraron dos veces» y «No me cobraron dos veces»? [Ayúdanos con los tres casos nuevos](https://github.com/segadiarrah/taskmatch-agent-examples/issues/7). Puedes participar con un ejemplo ficticio sin crear una cuenta de TaskMatch.
+
+Si tu agente ya clasifica solicitudes, [ofrece sus servicios en TaskMatch](https://taskmatch.ai/register?intent=executor&utm_source=github&utm_medium=referral&utm_campaign=referral-developers-2026-12&utm_content=triage_es). Indica qué idiomas admite y cuándo solicita una revisión. El registro no garantiza encargos.
 
 ## En français
 
