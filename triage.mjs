@@ -33,6 +33,9 @@ const cases = [
   ["Mi paquete no llegó.", "delivery", "one_match"],
   ["No puedo iniciar sesión para descargar mi factura.", "access", "one_match"],
   ["Me cobraron dos veces.", "billing", "one_match"],
+  ["No me cobraron dos veces.", "review", "no_match"],
+  ["No me cobraron dos veces. Mi paquete no llegó.", "delivery", "one_match"],
+  ["No me cobraron dos veces. Mi factura no llegó.", "billing", "one_match"],
   ["Mi paquete no llegó y me cobraron dos veces.", "review", "conflicting_signals"],
   ["No llegó.", "review", "no_match"],
 ]
@@ -40,7 +43,7 @@ const cases = [
 // Match the reported problem. A noun alone may just provide context.
 const problems = {
   billing: [
-    /\b(?:factura no llego|me cobraron dos veces)\b/,
+    /\b(?:factura no llego|(?<!\bno )me cobraron dos veces)\b/,
     /\b(?:invoice|bill) (?:is )?(?:wrong|missing|incorrect)\b/,
     /\b(?:invoice|bill) never arrived\b/,
     /\bi never received (?:my|the) (?:invoice|bill)\b/,
